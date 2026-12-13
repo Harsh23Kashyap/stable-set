@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A small attention-search study: inspect why agreeing retrieval sets do not certify exact search, and what that agreement costs."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Stable Set — an attention search inspection desk</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to inspection desk</a>
+    <header>
+      <a href="#" class="wordmark"
+        ><span aria-hidden="true">∩</span> Stable Set</a
+      >
+      <nav aria-label="Primary">
+        <a href="#desk">Inspect</a><a href="#study">Study</a
+        ><a href="https://github.com/Harsh23Kashyap/stable-set">Code</a
+        ><button id="theme" aria-label="Switch to dark theme">Dark</button>
+      </nav>
+    </header>
+    <main>
+      <section class="opening">
+        <div>
+          <p class="eyebrow">Attention / approximate vector search</p>
+          <h1>Two searches agree.<br /><em>Should you stop?</em></h1>
+          <p class="lead">
+            I tested a simple stopping rule on native attention projections. It
+            rarely stopped early, and checking agreement cost more than
+            searching deeply once.
+          </p>
+          <a class="primary" href="#desk"
+            >Inspect a false agreement <span aria-hidden="true">↘</span></a
+          >
+        </div>
+        <aside class="finding" aria-label="Study findings">
+          <p class="eyebrow">The short answer</p>
+          <strong>Agreement <br />isn’t a certificate.</strong>
+          <dl>
+            <div>
+              <dt>77 / 3,072</dt>
+              <dd>cases stopped early</dd>
+            </div>
+            <div>
+              <dt>64 / 77</dt>
+              <dd>stops missed the exact Flat set</dd>
+            </div>
+            <div>
+              <dt>2.00×</dt>
+              <dd>High search’s total distance work</dd>
+            </div>
+          </dl>
+          <p>Eight passages · Qwen2.5-0.5B · saved CPU runs</p>
+        </aside>
+      </section>
+      <section id="desk" tabindex="-1">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow">01 / Inspection desk</p>
+            <h2>Look inside the agreement.</h2>
+          </div>
+          <p>
+            Recorded results, not live inference.<br />Every decision includes
+            all searches it used.
+          </p>
+        </div>
+        <div id="load-status" role="status">Loading recorded study…</div>
+        <div id="app" hidden>
+          <div class="selectors">
+            <label
+              >Find a context<input
+                id="search"
+                type="search"
+                placeholder="Book, prefix, layer or head" /></label
+            ><label>Context<select id="context"></select></label
+            ><label>Seed / returned keys<select id="case"></select></label
+            ><button id="counter">Next false agreement</button>
+          </div>
+          <div id="case-body" aria-busy="false">
+            <div class="case-heading">
+              <div>
+                <p id="case-meta" class="eyebrow"></p>
+                <h3 id="decision"></h3>
+              </div>
+              <button id="notes">Review notes</button>
+            </div>
+            <p id="case-explanation"></p>
+            <div
+              class="replay-controls"
+              role="group"
+              aria-label="Search replay"
+            >
+              <button id="play">Play search steps</button
+              ><button id="next">Next step</button
+              ><span id="stage" role="status"></span>
+            </div>
+            <figure>
+              <div
+                id="sets"
+                tabindex="0"
+                role="region"
+                aria-label="Returned key comparison; scroll horizontally on small screens"
+              ></div>
+              <figcaption>
+                Rows show actual returned-key membership, ordered by exhaustive
+                float64 priority. “Flat” searches the saved float32 geometry
+                exhaustively. The final returned item sets the sampling
+                threshold.
+              </figcaption>
+            </figure>
+            <div class="analysis-grid">
+              <figure>
+                <h3>Error and work</h3>
+                <div
+                  id="scatter"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Error and work chart; scroll horizontally on small screens"
+                ></div>
+                <figcaption>
+                  Lower and further left is preferable. Distance counts include
+                  repeated calls; they are not wall-clock latency. Exact
+                  controls use their stated dot-product work.
+                </figcaption>
+              </figure>
+              <div class="review">
+                <p class="eyebrow">Try an application</p>
+                <h3>Choose a recorded operating point.</h3>
+                <p>
+                  Which saved arm meets your review limits? This explores one
+                  case; it does not validate a safe threshold.
+                </p>
+                <label
+                  >Maximum normalized error<input
+                    id="error-limit"
+                    type="number"
+                    min="0"
+                    max="2"
+                    step="0.005"
+                    value="0.1" /></label
+                ><label
+                  >Maximum distance work / High<input
+                    id="work-limit"
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="0.1"
+                    value="1"
+                /></label>
+                <p id="recommendation" role="status"></p>
+                <button id="export">Export case and review</button>
+                <p id="export-status" role="status"></p>
+              </div>
+            </div>
+            <details>
+              <summary>All ten controls and exact recorded values</summary>
+              <div
+                class="table-wrap"
+                tabindex="0"
+                role="region"
+                aria-label="Recorded arm comparison"
+              >
+                <table>
+                  <caption>
+                    Current case; error normalized by maximum visible value norm
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Arm</th>
+                      <th scope="col">Error</th>
+                      <th scope="col">Distance work</th>
+                      <th scope="col">Returned keys charged</th>
+                      <th scope="col">Priority recall</th>
+                    </tr>
+                  </thead>
+                  <tbody id="arms"></tbody>
+                </table>
+              </div>
+              <p>
+                Matched width makes one search using the sum of the candidate’s
+                nominal widths. Equal width is not equal measured work. Sampling
+                controls are quality references; their exhaustive work is
+                charged explicitly.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="study">
+        <p class="eyebrow">02 / What this adds</p>
+        <h2>A stopping rule, put under a microscope.</h2>
+        <p class="study-intro">
+          The paper already studies approximate vector search. My extension asks
+          whether two agreeing searches can justify stopping, with the cost of
+          checking agreement included.
+        </p>
+        <details>
+          <summary>Results, uncertainty and stronger controls</summary>
+          <div id="aggregate"></div>
+          <p>
+            Candidate mean error 0.016773; High 0.016786; single matched-width
+            control 0.016753. Candidate − High: −0.0000127986, paired
+            eight-document bootstrap 95% interval [−0.0000320694,
+            −0.0000005963]. The small error difference costs 2.0022× High’s
+            native distance work and 1.7042× matched width’s. This does not
+            establish a useful efficiency gain.
+          </p>
+          <p>
+            No stable stop crossed error 0.1 while High stayed below it. This
+            small-cohort observation is not a safety guarantee. Exact priority
+            sampling itself has error. Native Flat and mathematical float64
+            priority membership disagree in 47 cases; the checker reports 42
+            boundary ambiguities within its registered distance tolerance.
+          </p>
+        </details>
+        <details>
+          <summary>Protocol, original paper and scope</summary>
+          <p>
+            <a href="https://arxiv.org/abs/2610.10135"
+              >Attention via Black-Box Vector Search</a
+            >, Zharkov, Singal, Padaki and Andoni, v2. The paper’s
+            perfect-oracle guarantees are not guarantees for this HNSW stopping
+            heuristic. Its normalized ratio is not automatically unbiased merely
+            because numerator and denominator estimates are unbiased.
+          </p>
+          <p>
+            Eight hash-selected Alice/Sherlock passages, native Qwen2.5-0.5B
+            RoPE/GQA projections, prefix lengths 1,024/2,048, layers 0/23, heads
+            0/7, four query offsets and four priority seeds. Exact local keys
+            and estimated nonlocal keys are merged before normalization. Budgets
+            16/64/128 include the threshold item. HNSW M=8, construction width
+            80; Low/Mid/High and all endpoints frozen before scoring. Short
+            contexts, one small model and one index configuration limit
+            generalization. No downstream accuracy, end-to-end timing or
+            author-artifact reproduction is claimed.
+          </p>
+          <p>
+            <a
+              href="https://github.com/Harsh23Kashyap/stable-set/blob/main/PROTOCOL.md"
+              >Full protocol</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/stable-set/blob/main/RESULTS.md"
+              >Results</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/stable-set/blob/main/READING_NOTES.md"
+              >Paper notes</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>Validation and the failed first attempt</summary>
+          <p>
+            The initial unscaled geometry failed the frozen absolute distance
+            tolerance of 0.001. The failed run remains saved. A prospective
+            amendment scaled both keys and queries by the same positive radius
+            before a new run, preserving exact-arithmetic ordering but
+            potentially changing native rounding and graph construction. Cohort,
+            seeds, widths and tolerances stayed fixed.
+          </p>
+          <p>
+            The amended independent checker verifies all 30,720 arm vectors and
+            compositions of 12,288 native calls. Maximum prediction
+            disagreement: 5.78×10⁻¹⁵; native distance discrepancy: 1.89×10⁻⁷. A
+            fresh full run produces five byte-identical output files. Native
+            work counters are saved observations, not an independent hardware
+            profile. The combined Torch/FAISS environment failure is also
+            retained; extraction and search run in separate processes.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>Harsh Kashyap · independent study</span
+      ><a href="https://github.com/Harsh23Kashyap/stable-set"
+        >Code, evidence and reproducible inputs ↗</a
+      >
+    </footer>
+    <dialog id="note-dialog">
+      <form method="dialog">
+        <h2>Review this case</h2>
+        <p id="note-context"></p>
+        <label
+          >Your notes<textarea
+            id="note-text"
+            rows="6"
+            maxlength="5000"
+          ></textarea>
+        </label>
+        <p id="note-storage">
+          Saved only in this browser; included in your JSON export.
+        </p>
+        <div class="dialog-actions">
+          <button value="cancel">Cancel</button
+          ><button id="save-note" value="save">Save notes</button>
+        </div>
+      </form>
+    </dialog>
+    <noscript
+      ><p>
+        This inspection desk needs JavaScript to load the recorded cases. The
+        paper, code and full results are available through the links above.
+      </p></noscript
+    >
+  </body>
+</html>
