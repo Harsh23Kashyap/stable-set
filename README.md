@@ -34,7 +34,7 @@ The independent checker reconstructs all 30,720 vectors from native activations 
 
 For a fresh native search run, install `requirements.txt`, then run `analysis/fresh_run.py` in a new copy where `results/fresh` does not exist. Never import Torch and FAISS into the same process on the recorded Mac environment; the failed combined import is preserved. The completed original fresh run was byte-identical across records, calls, contexts, builds and completion marker; see `REPRODUCTION.json`. Platform-specific native index differences would need separate reporting.
 
-The saved activation extraction is already included. `analysis/prepare_inputs.py` is the sealed original extraction script and expects the recorded sibling `raaz-dwivedi` public-book source layout; it is not a standalone downloader. Model weights are intentionally excluded. `sources/model-acquisition.json` pins all eight public checkpoint files at Qwen revision060db6499f32faf8b98477b0a26969ef7d8b9987. See `INPUT_REPRODUCTION.md` for extraction provenance and setup. Do not present a saved-activation replay as fresh model inference.
+The saved activation extraction is already included. `analysis/prepare_inputs.py` is the sealed original extraction script and expects the recorded sibling `raaz-dwivedi` public-book source layout; it is not a standalone downloader. Model weights are intentionally excluded. `sources/model-acquisition.json` pins all eight public checkpoint files at Qwen revision060db6499f32faf8b98477b0a26969ef7d8b9987. The portable wrapper has also completed a fresh CPU extraction with every native array element matching. See `INPUT_REPRODUCTION.md` for provenance and setup. Do not present a saved-activation replay as fresh model inference.
 
 ## Evidence map
 

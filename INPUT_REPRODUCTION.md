@@ -13,4 +13,4 @@ The first command downloads or reuses and verifies assets, then stops without in
 
 Model: Qwen/Qwen2.5-0.5B, revision060db6499f32faf8b98477b0a26969ef7d8b9987; model card says Apache2. All eight individual file hashes are in `sources/model-acquisition.json`. Book URLs/hashes are in `inputs/cohort.json`; full Project Gutenberg text files retain their source notices. Check the source’s terms for your jurisdiction before redistributing text. No paper PDF or model weights are bundled.
 
-The initial extraction is complete and validated. A second complete search execution is also complete. Those facts do not imply that the optional portable extraction wrapper itself has already completed a second model forward pass; its asset-staging path is checked separately.
+The portable wrapper completed a second full CPU model extraction successfully. Every native array element, chosen document and native/manual parity record matched the saved inputs. Its terminal log is `sources/portable-extraction-check.log`. The separate full search rerun also produced five byte-identical result files.
