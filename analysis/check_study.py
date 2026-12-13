@@ -15,7 +15,7 @@ def rng(case_id,offset):
  return np.random.default_rng(np.frombuffer(digest[:16],dtype='<u4'))
 
 def verify():
- out=ROOT/'results/first';records=load_packed(out/'records.json.gz');calls=load_packed(out/'calls.json.gz');contexts=json.loads((out/'contexts.json').read_text());builds=json.loads((out/'builds.json').read_text())
+ out=ROOT/'results/unit-radius';records=load_packed(out/'records.json.gz');calls=load_packed(out/'calls.json.gz');contexts=json.loads((out/'contexts.json').read_text());builds=json.loads((out/'builds.json').read_text())
  assert len(records)==3072 and len(calls)==12288 and len(contexts)==256 and len(builds)==256
  cohort=json.loads((ROOT/'inputs/cohort.json').read_text());document_index={d['id']:i for i,d in enumerate(cohort['documents'])};context_byid={c['id']:c for c in contexts};build_byid={b['index']:b for b in builds};call_byid={c['id']:c for c in calls};cache={};arrays={};uniforms={};max_error=0.;max_distance_drift=0.;flat_boundary_ambiguous=0
  for prefix in (1024,2048):
@@ -32,7 +32,7 @@ def verify():
   c=context_byid[case['context']];q,k,v,local_scores,local_values,target,vmax,di,li,hi=cache[c['id']];prefix=c['prefix'];B=case['budget'];u=uniforms[prefix][di,li,hi,case['seed']];n=len(k)
   expected_u=1-np.random.default_rng(np.random.SeedSequence([20261218,di,prefix,c['layer'],c['head'],case['seed']])).random(n);assert np.array_equal(u,expected_u)
   scores=dot(k,q);priorities=scores-np.log(u);truth=sorted(range(n),key=lambda i:(-priorities[i],i))[:B]
-  lifted=np.column_stack((k,-np.log(u)));squares=(lifted*lifted).sum(axis=1);rho=max(squares);geometry=np.column_stack((lifted,np.sqrt(np.maximum(0,rho-squares)))).astype('float32');query=np.array([*q,1.,0.],dtype='float32')
+  lifted=np.column_stack((k,-np.log(u)));squares=(lifted*lifted).sum(axis=1);rho=max(squares);geometry=(np.column_stack((lifted,np.sqrt(np.maximum(0,rho-squares))))/np.sqrt(rho)).astype('float32');query=(np.array([*q,1.,0.],dtype='float64')/np.sqrt(rho)).astype('float32')
   build=build_byid[case['index']];assert hashlib.sha256(geometry.tobytes()).hexdigest()==build['geometry_sha256']
   d2=((geometry.astype(float)-query.astype(float))**2).sum(axis=1)
   flat=case['native_flat_ids'];native_dist=np.array(case['native_flat_squared_distances']);drift=float(np.max(np.abs(d2[flat]-native_dist)));assert drift<=.001;max_distance_drift=max(max_distance_drift,drift)

@@ -23,7 +23,7 @@ def estimate_subset(query,keys,values,ids,log_factors,local_scores,local_values)
 
 def xbox(keys,uniforms):
  lifted=np.column_stack((keys,-np.log(uniforms)));norm2=np.sum(lifted*lifted,axis=1);radius2=float(norm2.max())
- geometry=np.column_stack((lifted,np.sqrt(np.maximum(0,radius2-norm2)))).astype(np.float32)
+ geometry=(np.column_stack((lifted,np.sqrt(np.maximum(0,radius2-norm2))))/np.sqrt(radius2)).astype(np.float32)
  assert np.isfinite(geometry).all()
  return np.ascontiguousarray(geometry),radius2
 

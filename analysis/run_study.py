@@ -11,7 +11,7 @@ def packed(path,value):path.write_bytes(gzip.compress(json.dumps(value,separator
 def run():
  faiss.omp_set_num_threads(1)
  for name,h in json.loads((ROOT/'INPUT_FREEZE.json').read_text())['files'].items():assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==h,name
- out=ROOT/'results/first';out.mkdir(parents=True,exist_ok=False)
+ out=ROOT/'results/unit-radius';out.mkdir(parents=True,exist_ok=False)
  cohort=json.loads((ROOT/'inputs/cohort.json').read_text());contexts=[];records=[];builds=[];calls=[];index_ordinal=0
  for prefix in (1024,2048):
   source=np.load(ROOT/'inputs'/f'prefix-{prefix}.npz');data={key:source[key] for key in ('q','k','v')};uniforms=np.load(ROOT/'inputs'/f'uniforms-{prefix}.npz')['u'];n=prefix-65
@@ -33,7 +33,7 @@ def run():
       builds.append({'index':index_ordinal,'document':document['id'],'prefix':prefix,'layer':layer,'head':head,'seed':seed,'native_seed':native_seed,'n':n,'M':8,'efConstruction':80,'dimension':66,'radius2':radius2,'geometry_sha256':hashlib.sha256(geometry.tobytes()).hexdigest(),'native_index_sha256':hashlib.sha256(faiss.serialize_index(idx).tobytes()).hexdigest()})
       for qi,offset in enumerate((0,8,16,24)):
        context_id=f"{document['id']}-p{prefix}-l{layer}-h{head}-q{offset}";q=queries[qi];local_scores,local_values=local_cache[qi];target=targets[qi];vmax=vmaxs[qi];full_scores=dots(keys,q);full_priority=full_scores-np.log(u)
-       qbox=np.array([*q,1.,0.],dtype=np.float32)[None,:]
+       qbox=(np.array([*q,1.,0.],dtype=np.float64)/np.sqrt(radius2)).astype(np.float32)[None,:]
        for budget in (16,64,128):
         case_id=f'{context_id}-s{seed}-b{budget}';L=max(16,budget);M=max(64,2*budget);H=max(256,4*budget)
         case_calls=[]
