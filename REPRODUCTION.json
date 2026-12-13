@@ -1,0 +1,12 @@
+{
+  "fresh_full_run": "results/fresh",
+  "byte_identical": {
+    "records.json.gz": true,
+    "calls.json.gz": true,
+    "contexts.json": true,
+    "builds.json": true,
+    "COMPLETE.json": true
+  },
+  "scientific_seals_unchanged": 26,
+  "status": "passed"
+}
