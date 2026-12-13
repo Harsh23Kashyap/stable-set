@@ -1,0 +1,303 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "license": "Apache2",
+  "documents": [
+    {
+      "id": "alice-0010",
+      "book": "alice",
+      "block": 10,
+      "token_sha256": "32280ab489c320a8d7ac7e48157c087d2455841433638b3e68e720e731a0ac1b",
+      "preview": " Dormouse, and\nrepeated her question. \u201cWhy did they live at the bottom of a well?\u201d\n\nThe Dormouse again took a minute or two to think about it, and then\nsaid"
+    },
+    {
+      "id": "alice-0009",
+      "book": "alice",
+      "block": 9,
+      "token_sha256": "4d5fab25c80c5b39e5aa498264aad9be2c11df320df59cc8aa68ced8132bd981",
+      "preview": " to sit down without being invited,\u201d said\nthe March Hare.\n\n\u201cI didn\u2019t know it was _your_ table,\u201d said Alice; \u201cit\u2019s laid for a great\nmany more than three"
+    },
+    {
+      "id": "alice-0006",
+      "book": "alice",
+      "block": 6,
+      "token_sha256": "62bd22663326623bd4ed0ad85362bc3eb36ee81587fcc46aa7a5a8009a42a3ca",
+      "preview": ", do you?\u201d\n\n\u201cI\u2019m afraid I am, sir,\u201d said Alice; \u201cI can\u2019t remember things as I\nused\u2014and I don\u2019t keep the same size for ten minutes together!\u201d\n\n\u201cCan"
+    },
+    {
+      "id": "alice-0002",
+      "book": "alice",
+      "block": 2,
+      "token_sha256": "812064b295b86bfb1668cc0cbec7f791352932916d235f7d1c8f66d9690575e4",
+      "preview": " his claws,\nAnd welcome little fishes in\n    With gently smiling jaws!\u201d\n\n\n\u201cI\u2019m sure those are not the right words,\u201d said poor Alice, and her eyes\nfilled with tears again as she"
+    },
+    {
+      "id": "sherlock-0013",
+      "book": "sherlock",
+      "block": 13,
+      "token_sha256": "056c6f97597fe3de996f89e3ed48fa1462c0a15f368e777dc936fbbeb73091ac",
+      "preview": " would\nalways be true to him. Mother said he was quite right to make me swear,\nand that it was a sign of his passion. Mother was all in his favour\nfrom the first and"
+    },
+    {
+      "id": "sherlock-0018",
+      "book": "sherlock",
+      "block": 18,
+      "token_sha256": "06306ab02f908ab8904e9f6b2d3d9a39697461330a96f8a975feba97ed6279b5",
+      "preview": " that there was nothing which you could do which I had not\nalready done. Why, bless my soul! here is her carriage at the door.\u201d\n\nHe had hardly spoken before there rushed into the room"
+    },
+    {
+      "id": "sherlock-0055",
+      "book": "sherlock",
+      "block": 55,
+      "token_sha256": "0e3cb45d3892acd05eefe8f0b4d56a86c996fabcfea46cd9edb3e339ec96b68e",
+      "preview": "\nuntil I had taken it upstairs and locked it in the bureau of my\ndressing-room.\n\n\u201cAnd now a word as to my household, Mr. Holmes, for I wish you to\nth"
+    },
+    {
+      "id": "sherlock-0019",
+      "book": "sherlock",
+      "block": 19,
+      "token_sha256": "11dea3804d48999f1d8a084f282a0f4cd56950e316c688afb3cf0b8a7af4d27b",
+      "preview": " he known the truth. It was with his barmaid wife\nthat he had spent the last three days in Bristol, and his father did\nnot know where he was. Mark that point. It"
+    }
+  ],
+  "prefixes": [
+    1024,
+    2048
+  ],
+  "layers": [
+    0,
+    23
+  ],
+  "heads": [
+    0,
+    7
+  ],
+  "query_offsets": [
+    0,
+    8,
+    16,
+    24
+  ],
+  "head_dim": 64,
+  "gqa_mapping": {
+    "0": 0,
+    "7": 1
+  },
+  "recent_prefill_tokens": 64,
+  "exact_sink_tokens": 1,
+  "native_dtype": "float32",
+  "scoring_dtype": "float64",
+  "native_parity": [
+    {
+      "document": "alice-0010",
+      "prefix": 1024,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0010",
+      "prefix": 1024,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0009",
+      "prefix": 1024,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0009",
+      "prefix": 1024,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0006",
+      "prefix": 1024,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0006",
+      "prefix": 1024,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0002",
+      "prefix": 1024,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0002",
+      "prefix": 1024,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0013",
+      "prefix": 1024,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0013",
+      "prefix": 1024,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0018",
+      "prefix": 1024,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0018",
+      "prefix": 1024,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0055",
+      "prefix": 1024,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0055",
+      "prefix": 1024,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0019",
+      "prefix": 1024,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0019",
+      "prefix": 1024,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0010",
+      "prefix": 2048,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0010",
+      "prefix": 2048,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0009",
+      "prefix": 2048,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0009",
+      "prefix": 2048,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0006",
+      "prefix": 2048,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0006",
+      "prefix": 2048,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0002",
+      "prefix": 2048,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "alice-0002",
+      "prefix": 2048,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0013",
+      "prefix": 2048,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0013",
+      "prefix": 2048,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0018",
+      "prefix": 2048,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0018",
+      "prefix": 2048,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0055",
+      "prefix": 2048,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0055",
+      "prefix": 2048,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0019",
+      "prefix": 2048,
+      "layer": 0,
+      "manual_native_output_max_abs_difference": 0.0
+    },
+    {
+      "document": "sherlock-0019",
+      "prefix": 2048,
+      "layer": 23,
+      "manual_native_output_max_abs_difference": 0.0
+    }
+  ],
+  "torch": "2.8.0",
+  "files": {
+    "prefix-1024.npz": "aabeb979202cfc1660e9585b3f937c27b748338a595dbb26a6d24e287fa1cf7d",
+    "prefix-2048.npz": "12ccd5baac24ba1cd5247ccb7db722216121e34c5104a0c7e16d38e34782f825"
+  },
+  "books": [
+    {
+      "name": "alice",
+      "url": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+      "bytes": 174311,
+      "sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e"
+    },
+    {
+      "name": "sherlock",
+      "url": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+      "bytes": 607606,
+      "sha256": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0"
+    }
+  ]
+}

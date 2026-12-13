@@ -1,0 +1,11 @@
+{
+  "model_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "files": {
+    "inputs/cohort.json": "41f2a634911522335fd84dd5827961742ca0f0710322d53981a8f8f0f243629e",
+    "inputs/prefix-1024.npz": "aabeb979202cfc1660e9585b3f937c27b748338a595dbb26a6d24e287fa1cf7d",
+    "inputs/prefix-2048.npz": "12ccd5baac24ba1cd5247ccb7db722216121e34c5104a0c7e16d38e34782f825",
+    "inputs/uniforms-1024.npz": "3374936c32d84ee0c80a061e2dc52ac7980a28898a48772af29a9d8c8dbdab5d",
+    "inputs/uniforms-2048.npz": "18a3e5764b57c2a6bb61cd60ec1d578d6028519b7847383238bec37e45547d0b"
+  },
+  "state": "frozen_before_attention_approximation_scoring"
+}

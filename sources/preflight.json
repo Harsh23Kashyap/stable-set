@@ -1,0 +1,7 @@
+{
+  "decimal_weighting_controls": 1,
+  "native_flat_and_hnsw_geometry_queries": 12,
+  "max_squared_distance_drift": 2.2640108880978005e-06,
+  "faiss": "1.13.2",
+  "torch_imported": false
+}

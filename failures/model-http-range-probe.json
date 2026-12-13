@@ -1,0 +1,7 @@
+{
+  "status": 206,
+  "content_range": "bytes 0-15/988097824",
+  "content_length": "16",
+  "first_chunk_bytes": 16,
+  "first_chunk_hex": "187e0000000000007b225f5f6d657461"
+}
