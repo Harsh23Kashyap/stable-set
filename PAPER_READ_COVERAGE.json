@@ -1,0 +1,34 @@
+{
+  "paper": "Attention via Black-Box Vector Search",
+  "version": "2610.10135v2",
+  "pages": 24,
+  "layout_lines": 1629,
+  "read_intervals": [
+    [
+      1,
+      270
+    ],
+    [
+      271,
+      590
+    ],
+    [
+      591,
+      905
+    ],
+    [
+      906,
+      1220
+    ],
+    [
+      1221,
+      1629
+    ]
+  ],
+  "full_read": true,
+  "next_line": null,
+  "visual_pages": [
+    9
+  ],
+  "notes": "Full24page text including all algorithms/proofs/acknowledgments/references/experimental appendices read. Page9 tables/limitation section inspected visually. Exact oracle model vs empirical approximate indexes distinguished. Proofs not independently verified. No official code identified in scoped title search; no outcomes scored."
+}
