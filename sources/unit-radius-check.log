@@ -1,0 +1,35 @@
+checked 1 3072
+checked 129 3072
+checked 257 3072
+checked 385 3072
+checked 513 3072
+checked 641 3072
+checked 769 3072
+checked 897 3072
+checked 1025 3072
+checked 1153 3072
+checked 1281 3072
+checked 1409 3072
+checked 1537 3072
+checked 1665 3072
+checked 1793 3072
+checked 1921 3072
+checked 2049 3072
+checked 2177 3072
+checked 2305 3072
+checked 2433 3072
+checked 2561 3072
+checked 2689 3072
+checked 2817 3072
+checked 2945 3072
+{
+  "cases": 3072,
+  "contexts": 256,
+  "native_calls_composed": 12288,
+  "arm_vectors_checked": 30720,
+  "max_prediction_difference": 5.773159728050814e-15,
+  "max_native_squared_distance_drift": 1.886400970985136e-07,
+  "native_flat_boundary_ambiguities_within_registered_tolerance": 42,
+  "status": "independently_checked",
+  "counter_scope": "Native observations validated for identity/composition; not an independent hardware profiler"
+}

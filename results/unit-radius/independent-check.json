@@ -1,0 +1,11 @@
+{
+  "cases": 3072,
+  "contexts": 256,
+  "native_calls_composed": 12288,
+  "arm_vectors_checked": 30720,
+  "max_prediction_difference": 5.773159728050814e-15,
+  "max_native_squared_distance_drift": 1.886400970985136e-07,
+  "native_flat_boundary_ambiguities_within_registered_tolerance": 42,
+  "status": "independently_checked",
+  "counter_scope": "Native observations validated for identity/composition; not an independent hardware profiler"
+}
