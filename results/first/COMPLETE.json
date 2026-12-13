@@ -1,0 +1,1 @@
+{"contexts": 256, "cases": 3072, "calls": 12288, "indexes": 256, "faiss": "1.13.2", "omp_threads": 1, "state": "terminal"}

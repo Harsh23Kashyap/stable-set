@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/alexandr-andoni/analysis/check_study.py", line 82, in <module>
+    if __name__=='__main__':verify()
+                            ^^^^^^^^
+  File "/Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/alexandr-andoni/analysis/check_study.py", line 38, in verify
+    flat=case['native_flat_ids'];native_dist=np.array(case['native_flat_squared_distances']);drift=float(np.max(np.abs(d2[flat]-native_dist)));assert drift<=.001;max_distance_drift=max(max_distance_drift,drift)
+                                                                                                                                                      ^^^^^^^^^^^
+AssertionError

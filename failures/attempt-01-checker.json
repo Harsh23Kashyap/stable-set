@@ -1,0 +1,15 @@
+{
+  "status": "independent_check_failed",
+  "frozen_runner": "e1919559f60f583a62c6100149b898d98226c09c",
+  "failure": "native Flat squared-distance drift exceeds prospectively fixed 0.001 tolerance",
+  "first_case_drift": 0.005983982147881761,
+  "files": {
+    "results/first/calls.json.gz": "1908c0b04ac3187c38e4f983d7f7aee0d6e42e93f6c375fe98f018e3fa9e7ff5",
+    "results/first/records.json.gz": "169ccb0b8dfb74ea5a946ab5645d1b4c425adeda977d030607f5fe66bd438d9e",
+    "results/first/contexts.json": "c2d20f30f07b01bd5d0910ce60bebab18bd2f63c506eb1b49eb57d8b952b49a7",
+    "results/first/COMPLETE.json": "a35a063733dc4606928a1bb71bbc7c2b673c51ae8d764c6064239d2c1ee50ccf",
+    "results/first/builds.json": "79eabf421f45e812bcb5a6b45ec3ba40e5f0fba5e0ae22df544f7acdf4dadf6d",
+    "sources/first-run.log": "e7883ec8dcbcf9fb67498505cee6f690316b02ad44923c766ff318b264af0bb3",
+    "sources/independent-check.log": "5891833cd589e067ba81c21e4050962f6bb41ef0b2e19095cac2fca360013ad5"
+  }
+}
