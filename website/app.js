@@ -197,7 +197,7 @@ function renderSets() {
     new Set(arm("faiss-flat").ids).has(id),
   ).length;
   $("#sets").innerHTML =
-    `<div class="setfigure">${svg}</div><p class="set-summary">Mid / Flat overlap: <strong>${overlap} / ${current.budget}</strong>. Filled = returned; muted = absent; outlined = threshold item. Orange = selected search.</p>`;
+    `<div class="setfigure" tabindex="0" role="region" aria-label="Returned set comparison">${svg}</div><p class="set-summary">Mid / Flat overlap: <strong>${overlap} / ${current.budget}</strong>. Filled = returned; muted = absent; outlined = threshold item. Orange = selected search.</p>`;
   $("#stage").textContent = [
     "1 / 4 · Low search",
     "2 / 4 · Mid search",
