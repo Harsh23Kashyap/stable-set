@@ -57,9 +57,7 @@ a.primary {
   background: var(--field);
   padding: 0.55rem 0.9rem;
   border-radius: 4px;
-  transition:
-    background-color 150ms,
-    color 150ms;
+  transition: none;
 }
 button:hover {
   background: var(--panel);
@@ -462,7 +460,7 @@ dialog::backdrop {
 }
 @keyframes enter {
   from {
-    opacity: 0;
+    opacity: 1;
     transform: translateY(10px);
   }
   to {
@@ -635,4 +633,24 @@ dialog::backdrop {
   .review {
     min-width: 0;
   }
+}
+
+/* Preserve label size while diagrams pan inside their named regions. */
+.setfigure {
+  overflow-x: auto;
+}
+.setfigure svg {
+  min-width: 1000px;
+  overflow: hidden;
+}
+.setfigure text,
+.plot text {
+  font-size: 14px;
+}
+#scatter {
+  overflow-x: auto;
+}
+#scatter svg {
+  min-width: 540px;
+  overflow: hidden;
 }

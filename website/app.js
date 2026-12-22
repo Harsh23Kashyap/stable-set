@@ -61,7 +61,20 @@ async function get(url) {
   if (!r.ok) throw Error(`Recorded file returned HTTP ${r.status}`);
   return r.json();
 }
+function enableCase(enabled) {
+  for (const id of [
+    "#notes",
+    "#export",
+    "#play",
+    "#next",
+    "#error-limit",
+    "#work-limit",
+  ])
+    $(id).disabled = !enabled;
+}
 function error(message, retry) {
+  enableCase(false);
+  $("#load-status").setAttribute("role", "alert");
   $("#load-status").replaceChildren();
   const p = document.createElement("p");
   p.textContent = message;
@@ -95,6 +108,7 @@ function choices() {
     stop();
     ++token;
     current = null;
+    enableCase(false);
     $("#case").replaceChildren();
     $("#case-body").hidden = true;
     $("#load-status").textContent =
@@ -108,6 +122,8 @@ async function loadContext(id, caseId) {
   const mine = ++token;
   stop();
   current = null;
+  enableCase(false);
+  $("#load-status").setAttribute("role", "status");
   $("#case-body").setAttribute("aria-busy", "true");
   $("#case-body").hidden = true;
   $("#case").disabled = true;
@@ -149,6 +165,7 @@ function selectCase() {
   stop();
   current = payload.records.find((r) => r.id === $("#case").value);
   step = 3;
+  enableCase(true);
   const c = payload.context;
   $("#case-meta").textContent =
     `${c.document} / ${c.prefix} tokens / layer ${c.layer} / head ${c.head} / query +${c.query_offset} / seed ${current.seed}`;
@@ -322,12 +339,14 @@ matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
   () => {
     stop();
     step = 3;
-    renderSets();
+    if (current) renderSets();
   },
 );
 $("#error-limit").oninput = review;
 $("#work-limit").oninput = review;
 $("#notes").onclick = () => {
+  if (!current) return;
+  stop();
   $("#note-context").textContent = current.id;
   $("#note-text").value = notes[current.id] || "";
   $("#note-dialog").showModal();
@@ -342,6 +361,8 @@ $("#save-note").onclick = () => {
   }
 };
 $("#export").onclick = () => {
+  if (!current) return;
+  stop();
   const data = {
     study: "Stable Set",
     scope:
@@ -392,4 +413,5 @@ async function init() {
     error(`${e.message}. The study index has not loaded.`, init);
   }
 }
+enableCase(false);
 init();
