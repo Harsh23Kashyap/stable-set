@@ -654,3 +654,15 @@ dialog::backdrop {
   min-width: 540px;
   overflow: hidden;
 }
+
+@media (max-width: 480px) {
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  main > section, label { min-width: 0; }
+}
+
+@media (max-width: 480px) {
+  .selectors { grid-template-columns: minmax(0, 1fr); }
+  .selectors label:has(> select) { min-width: 0; overflow: clip; }
+  .selectors select { width: 100%; min-width: 0; min-height: max(44px, 1.65em); }
+  .selectors select:focus-visible { outline-offset: -3px; }
+}
