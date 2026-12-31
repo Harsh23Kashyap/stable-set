@@ -14,11 +14,11 @@ Inspect actual returned sets, replay the search stages, compare all ten recorded
 python3 -m http.server 4581 --directory website
 ```
 
-Open http://localhost:4581. The static site has no third-party runtime scripts, fonts, analytics or network API calls. Case data loads on demand; the largest context bundle is below 471KB. Notes and theme preference stay in browser storage.
+Open http://localhost:4581. The static site has no third-party runtime scripts, fonts, analytics or network API calls. Case data loads on demand; the largest context bundle is below 471 KB. Notes and theme preference stay in browser storage.
 
 ## Validate saved science
 
-Python3.12 and NumPy2.2.6 suffice for independent reconstruction of saved outcomes. Run the checker in a temporary copy so it cannot rewrite a sealed report:
+Python 3.12 and NumPy 2.2.6 suffice for independent reconstruction of saved outcomes. Run the checker in a temporary copy so it cannot rewrite a sealed report:
 
 ```sh
 python3 -m venv .venv
@@ -30,16 +30,16 @@ cp -R analysis inputs results "$check_dir/"
 node --check website/app.js
 ```
 
-The independent checker reconstructs all 30,720 vectors from native activations and saved labels, causal partitions, thresholds, routing and work composition. It does not independently profile hardware counters. `verify_release.py` checks every scientific seal, all3,072 application projections, mathematical key ranks and12,288 native call records.
+The independent checker reconstructs all 30,720 vectors from native activations and saved labels, causal partitions, thresholds, routing and work composition. It does not independently profile hardware counters. `verify_release.py` checks every scientific seal, all 3,072 application projections, mathematical key ranks and 12,288 native call records.
 
 For a fresh native search run, install `requirements.txt`, then run `analysis/fresh_run.py` in a new copy where `results/fresh` does not exist. Never import Torch and FAISS into the same process on the recorded Mac environment; the failed combined import is preserved. The completed original fresh run was byte-identical across records, calls, contexts, builds and completion marker; see `REPRODUCTION.json`. Platform-specific native index differences would need separate reporting.
 
-The saved activation extraction is already included. `analysis/prepare_inputs.py` is the sealed original extraction script and expects the recorded sibling `raaz-dwivedi` public-book source layout; it is not a standalone downloader. Model weights are intentionally excluded. `sources/model-acquisition.json` pins all eight public checkpoint files at Qwen revision060db6499f32faf8b98477b0a26969ef7d8b9987. The portable wrapper has also completed a fresh CPU extraction with every native array element matching. See `INPUT_REPRODUCTION.md` for provenance and setup. Do not present a saved-activation replay as fresh model inference.
+The saved activation extraction is already included. `analysis/prepare_inputs.py` is the sealed original extraction script and expects the recorded sibling `raaz-dwivedi` public-book source layout; it is not a standalone downloader. Model weights are intentionally excluded. `sources/model-acquisition.json` pins all eight public checkpoint files at Qwen revision `060db6499f32faf8b98477b0a26969ef7d8b9987`. The portable wrapper has also completed a fresh CPU extraction with every native array element matching. See `INPUT_REPRODUCTION.md` for provenance and setup. Do not present a saved-activation replay as fresh model inference.
 
 ## Evidence map
 
 - `PROTOCOL.md`: original registration and prospective numeric-conditioning amendment.
-- `inputs/`: native activation arrays, frozen uniforms and cohort;32 native/manual parity checks exactly0.
+- `inputs/`: native activation arrays, frozen uniforms and cohort. All 32 native-to-manual parity checks had exactly 0 difference.
 - `results/first/`: completed unscaled run whose independent precision check failed; retained unchanged.
 - `results/unit-radius/`: amended, independently checked run and registered eight-document bootstrap.
 - `failures/`: environment and initial checker failure records.
