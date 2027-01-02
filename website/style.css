@@ -514,7 +514,7 @@ dialog::backdrop {
     padding: 0 1rem;
   }
   .opening {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 2.5rem 0;
     gap: 2rem;
   }
@@ -534,7 +534,7 @@ dialog::backdrop {
   }
   .finding dl {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
     gap: 0.7rem;
   }
   .finding dl > div {
@@ -619,7 +619,7 @@ dialog::backdrop {
     flex-wrap: wrap;
   }
   .finding dl {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
   }
   .finding dt {
     overflow-wrap: anywhere;
@@ -665,4 +665,17 @@ dialog::backdrop {
   .selectors label:has(> select) { min-width: 0; overflow: clip; }
   .selectors select { width: 100%; min-width: 0; min-height: max(44px, 1.65em); }
   .selectors select:focus-visible { outline-offset: -3px; }
+}
+
+@media (max-width: 480px) {
+  .opening .primary {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .opening .primary span {
+    margin-inline-start: 0.35em;
+  }
 }
